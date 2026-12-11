@@ -21,13 +21,13 @@ test_violation_when_flag_missing if {
 test_no_violation_when_enforced if {
 	violations := bucket_require_public_access_prevention.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"public_access_prevention_enforced": true}}}
 		with data.require_public_access_prevention as true
-	count(violations) == 0
+	violations == {}
 }
 
 test_no_violation_when_check_disabled if {
 	violations := bucket_require_public_access_prevention.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"public_access_prevention_enforced": false}}}
 		with data.require_public_access_prevention as false
-	count(violations) == 0
+	violations == {}
 }
 
 test_policy_result_metadata_present if {

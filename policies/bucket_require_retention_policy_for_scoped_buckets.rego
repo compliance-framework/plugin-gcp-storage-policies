@@ -44,6 +44,6 @@ violation[{"id": "bucket_retention_policy_required"}] if {
 
 violation[{"id": "bucket_retention_period_too_short"}] if {
 	retention_required
-	object.get(current, "retention_policy_enabled", false)
+	object.get(current, "retention_policy_enabled", false) == true
 	object.get(current, "retention_period_days", 0) < data.minimum_retention_period_days # regal ignore:unresolved-reference
 }

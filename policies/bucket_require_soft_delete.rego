@@ -32,6 +32,6 @@ violation[{"id": "bucket_soft_delete_disabled"}] if {
 
 violation[{"id": "bucket_soft_delete_retention_too_short"}] if {
 	data.require_soft_delete # regal ignore:unresolved-reference
-	object.get(current, "soft_delete_enabled", false)
+	object.get(current, "soft_delete_enabled", false) == true
 	object.get(current, "soft_delete_retention_days", 0) < data.minimum_soft_delete_retention_days # regal ignore:unresolved-reference
 }

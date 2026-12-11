@@ -28,7 +28,7 @@ test_no_violation_when_retention_period_meets_minimum if {
 		with data.require_retention_policy_for_all as false
 		with data.retention_policy_required_bucket_label_keys as ["evidence"]
 		with data.minimum_retention_period_days as 30
-	count(violations) == 0
+	violations == {}
 }
 
 test_no_violation_when_bucket_is_out_of_scope if {
@@ -36,7 +36,7 @@ test_no_violation_when_bucket_is_out_of_scope if {
 		with data.require_retention_policy_for_all as false
 		with data.retention_policy_required_bucket_label_keys as ["evidence"]
 		with data.minimum_retention_period_days as 30
-	count(violations) == 0
+	violations == {}
 }
 
 test_policy_result_metadata_present if {

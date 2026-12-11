@@ -16,14 +16,14 @@ test_no_violation_when_scoped_bucket_has_logging if {
 	violations := bucket_require_access_logging_for_scoped_buckets.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"logging_enabled": true}, "labels": {"log_archive": "true"}}}
 		with data.require_access_logging_for_all as false
 		with data.access_logging_required_bucket_label_keys as ["log_archive"]
-	count(violations) == 0
+	violations == {}
 }
 
 test_no_violation_when_bucket_is_out_of_scope if {
 	violations := bucket_require_access_logging_for_scoped_buckets.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"logging_enabled": false}, "labels": {}}}
 		with data.require_access_logging_for_all as false
 		with data.access_logging_required_bucket_label_keys as ["log_archive"]
-	count(violations) == 0
+	violations == {}
 }
 
 test_risk_template_maps_to_violation if {
