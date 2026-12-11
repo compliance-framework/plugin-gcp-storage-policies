@@ -1,0 +1,38 @@
+{
+  "require_non_public_bucket_iam": true,
+  "require_public_access_prevention": true,
+  "require_uniform_bucket_level_access": true,
+  "require_soft_delete": true,
+  "minimum_soft_delete_retention_days": 7,
+  "require_bucket_versioning_for_all": false,
+  "versioning_required_bucket_label_keys": [
+    "evidence",
+    "log_archive",
+    "artifact",
+    "confidential",
+    "privacy",
+    "immutable",
+    "resilience"
+  ],
+  "require_retention_policy_for_all": false,
+  "retention_policy_required_bucket_label_keys": [
+    "evidence",
+    "log_archive",
+    "immutable"
+  ],
+  "minimum_retention_period_days": 30,
+  "require_cmek_for_all": false,
+  "cmek_required_bucket_label_keys": [
+    "evidence",
+    "log_archive",
+    "confidential",
+    "privacy"
+  ],
+  "require_access_logging_for_all": false,
+  "access_logging_required_bucket_label_keys": [
+    "evidence",
+    "log_archive",
+    "confidential",
+    "privacy"
+  ]
+}
