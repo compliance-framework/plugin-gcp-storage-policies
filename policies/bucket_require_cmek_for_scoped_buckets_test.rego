@@ -19,11 +19,16 @@ test_no_violation_when_scoped_bucket_uses_cmek if {
 	violations == {}
 }
 
-test_no_violation_when_bucket_is_out_of_scope if {
-	violations := bucket_require_cmek_for_scoped_buckets.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"uses_cmek": false}, "labels": {}}}
+test_skipped_when_bucket_is_out_of_scope if {
+	bucket_require_cmek_for_scoped_buckets.skip_reason != "" with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"uses_cmek": false}, "labels": {}}}
 		with data.require_cmek_for_all as false
 		with data.cmek_required_bucket_label_keys as ["confidential"]
-	violations == {}
+}
+
+test_not_skipped_when_bucket_is_in_scope if {
+	not bucket_require_cmek_for_scoped_buckets.skip_reason with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"uses_cmek": false}, "labels": {"confidential": "true"}}}
+		with data.require_cmek_for_all as false
+		with data.cmek_required_bucket_label_keys as ["confidential"]
 }
 
 test_violation_for_unlabelled_bucket_when_required_for_all if {

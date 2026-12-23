@@ -36,6 +36,7 @@ Defaults live in [policies/data.json](policies/data.json) and can be overridden 
   bucket has a non-empty GCS label whose key is in the matching `*_required_bucket_label_keys`
   list. For example, a bucket labelled `evidence=true` must be versioned, use CMEK, have a
   retention policy and have usage logging.
+- Scoped checks are skipped for buckets that are out of scope: no evidence is sent for them.
 
 ## Development
 

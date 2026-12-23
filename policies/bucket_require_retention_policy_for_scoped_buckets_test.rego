@@ -31,12 +31,18 @@ test_no_violation_when_retention_period_meets_minimum if {
 	violations == {}
 }
 
-test_no_violation_when_bucket_is_out_of_scope if {
-	violations := bucket_require_retention_policy_for_scoped_buckets.violation with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"retention_policy_enabled": false}, "labels": {}}}
+test_skipped_when_bucket_is_out_of_scope if {
+	bucket_require_retention_policy_for_scoped_buckets.skip_reason != "" with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"retention_policy_enabled": false}, "labels": {}}}
 		with data.require_retention_policy_for_all as false
 		with data.retention_policy_required_bucket_label_keys as ["evidence"]
 		with data.minimum_retention_period_days as 30
-	violations == {}
+}
+
+test_not_skipped_when_bucket_is_in_scope if {
+	not bucket_require_retention_policy_for_scoped_buckets.skip_reason with input as {"bucket": {"name": "example"}, "bucket_context": {"current": {"retention_policy_enabled": false}, "labels": {"evidence": "true"}}}
+		with data.require_retention_policy_for_all as false
+		with data.retention_policy_required_bucket_label_keys as ["evidence"]
+		with data.minimum_retention_period_days as 30
 }
 
 test_policy_result_metadata_present if {

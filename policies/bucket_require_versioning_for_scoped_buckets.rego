@@ -34,6 +34,10 @@ versioning_required if {
 	object.get(labels, key, "") != ""
 }
 
+# The agent sends no evidence for skipped buckets, so an out-of-scope bucket
+# isn't reported as passing.
+skip_reason := "Bucket is not in scope for versioning" if not versioning_required
+
 violation[{"id": "bucket_versioning_required"}] if {
 	versioning_required
 	not object.get(object.get(input.bucket_context, "current", {}), "is_versioned", false)
