@@ -21,7 +21,7 @@ risk_templates := [{
 	}],
 	"remediation": {
 		"title": "Enforce public access prevention on the bucket",
-		"description": "Set the bucket's public access prevention to enforced, or enforce storage.publicAccessPrevention through organization policy.",
+		"description": "Set public access prevention to enforced on the bucket itself. This check reads the bucket's own setting, so enforcing storage.publicAccessPrevention through organization policy alone does not satisfy it.",
 		"tasks": [
 			{"title": "Confirm the bucket does not need to serve public content"},
 			{"title": "Set public access prevention to enforced on the bucket"},

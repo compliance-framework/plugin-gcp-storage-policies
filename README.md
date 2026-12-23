@@ -19,6 +19,7 @@ Each policy reads the per-bucket input the plugin builds (`input.bucket` and
 | `bucket_require_soft_delete` | `bucket_soft_delete_disabled`, `bucket_soft_delete_retention_too_short` | All buckets |
 | `bucket_require_versioning_for_scoped_buckets` | `bucket_versioning_required` | Scoped buckets |
 | `bucket_require_retention_policy_for_scoped_buckets` | `bucket_retention_policy_required`, `bucket_retention_period_too_short` | Scoped buckets |
+| `bucket_require_retention_lock_for_scoped_buckets` | `bucket_retention_policy_not_locked` | Scoped buckets |
 | `bucket_require_cmek_for_scoped_buckets` | `bucket_cmek_required` | Scoped buckets |
 | `bucket_require_access_logging_for_scoped_buckets` | `bucket_access_logging_required` | Scoped buckets |
 
@@ -36,6 +37,10 @@ Defaults live in [policies/data.json](policies/data.json) and can be overridden 
   bucket has a non-empty GCS label whose key is in the matching `*_required_bucket_label_keys`
   list. For example, a bucket labelled `evidence=true` must be versioned, use CMEK, have a
   retention policy and have usage logging.
+- The retention lock check covers `log_archive` and `immutable` by default, not `evidence`, because
+  locking a retention policy is permanent. The policies can't tell which buckets receive exported
+  logs, so label those buckets `log_archive`.
+- Scoped checks are skipped for buckets that are out of scope: no evidence is sent for them.
 
 ## Development
 
