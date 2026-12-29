@@ -35,6 +35,10 @@ cmek_required if {
 	object.get(labels, key, "") != ""
 }
 
+# The agent sends no evidence for skipped buckets, so an out-of-scope bucket
+# isn't reported as passing.
+skip_reason := "Bucket is not in scope for CMEK" if not cmek_required
+
 violation[{"id": "bucket_cmek_required"}] if {
 	cmek_required
 	not object.get(object.get(input.bucket_context, "current", {}), "uses_cmek", false)

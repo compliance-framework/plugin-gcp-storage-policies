@@ -40,6 +40,10 @@ logging_required if {
 	object.get(labels, key, "") != ""
 }
 
+# The agent sends no evidence for skipped buckets, so an out-of-scope bucket
+# isn't reported as passing.
+skip_reason := "Bucket is not in scope for access logging" if not logging_required
+
 violation[{"id": "bucket_access_logging_required"}] if {
 	logging_required
 	not object.get(object.get(input.bucket_context, "current", {}), "logging_enabled", false)

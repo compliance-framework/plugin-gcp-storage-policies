@@ -21,6 +21,11 @@
     "immutable"
   ],
   "minimum_retention_period_days": 30,
+  "require_retention_lock_for_all": false,
+  "retention_lock_required_bucket_label_keys": [
+    "log_archive",
+    "immutable"
+  ],
   "require_cmek_for_all": false,
   "cmek_required_bucket_label_keys": [
     "evidence",
