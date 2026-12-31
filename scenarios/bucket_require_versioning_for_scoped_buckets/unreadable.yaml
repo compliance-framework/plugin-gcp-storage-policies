@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_versioning_for_scoped_buckets-unreadable
+  description: A bucket for logs keeps no older versions, and the plugin may not list the buckets
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/audit-logs
+      merge: { versioning: { enabled: false } }
+faults:
+  - { kind: status, op: storage.buckets.list, status: 403, where: { project: example-prod } }
+check:
+  id: bucket_require_versioning_for_scoped_buckets
+  outcome: not-sent
+  agent: fails
+  subject:
+    provider: gcp
+    bucket_name: audit-logs
+    project_id: example-prod

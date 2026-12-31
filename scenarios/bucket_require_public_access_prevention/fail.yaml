@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_public_access_prevention-fail
+  description: Only a policy of the organization could prevent public access
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/app-data
+      merge: { iamConfiguration: { publicAccessPrevention: inherited } }
+check:
+  id: bucket_require_public_access_prevention
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

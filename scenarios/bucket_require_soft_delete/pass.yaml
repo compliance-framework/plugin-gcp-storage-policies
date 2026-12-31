@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_soft_delete-pass
+  description: Deleted objects are kept for 7 days, which is just enough
+extends: baseline
+state: {}
+check:
+  id: bucket_require_soft_delete
+  outcome: pass
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

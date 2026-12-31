@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_retention_lock_for_scoped_buckets-skip
+  description: No label puts the bucket in scope, and it has no retention policy
+extends: baseline
+state: {}
+check:
+  id: bucket_require_retention_lock_for_scoped_buckets
+  outcome: skip
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

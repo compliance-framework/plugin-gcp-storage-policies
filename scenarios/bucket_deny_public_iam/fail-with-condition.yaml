@@ -1,0 +1,22 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_deny_public_iam-fail-with-condition
+  description: Everybody with a Google account may read the objects until a day that is still to come
+extends: baseline
+state:
+  policy:
+    - key: projects/_/buckets/app-data
+      merge:
+        version: 3
+        bindings:
+          - role: roles/storage.objectViewer
+            members: ["group:readers@example.com", allAuthenticatedUsers]
+            condition: { title: for the launch, expression: "request.time < timestamp('2026-07-01T00:00:00Z')" }
+check:
+  id: bucket_deny_public_iam
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

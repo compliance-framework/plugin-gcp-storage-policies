@@ -1,0 +1,97 @@
+{
+  "apiVersion": "harness.ccf.dev/v1alpha1",
+  "kind": "PolicyChecks",
+  "plugin": "plugin-gcp-storage",
+  "repo": "plugin-gcp-storage-policies",
+  "subjects": [
+    {
+      "type": "bucket",
+      "identityLabels": [
+        "provider",
+        "project_id",
+        "bucket_name"
+      ],
+      "labels": [
+        "type",
+        "location",
+        "resource_name"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "bucket_deny_public_iam",
+      "package": "compliance_framework.bucket_deny_public_iam",
+      "subject": "bucket",
+      "violations": [
+        "bucket_iam_public_access"
+      ]
+    },
+    {
+      "id": "bucket_require_access_logging_for_scoped_buckets",
+      "package": "compliance_framework.bucket_require_access_logging_for_scoped_buckets",
+      "subject": "bucket",
+      "violations": [
+        "bucket_access_logging_required"
+      ]
+    },
+    {
+      "id": "bucket_require_cmek_for_scoped_buckets",
+      "package": "compliance_framework.bucket_require_cmek_for_scoped_buckets",
+      "subject": "bucket",
+      "violations": [
+        "bucket_cmek_required"
+      ]
+    },
+    {
+      "id": "bucket_require_public_access_prevention",
+      "package": "compliance_framework.bucket_require_public_access_prevention",
+      "subject": "bucket",
+      "violations": [
+        "bucket_public_access_prevention_not_enforced"
+      ]
+    },
+    {
+      "id": "bucket_require_retention_lock_for_scoped_buckets",
+      "package": "compliance_framework.bucket_require_retention_lock_for_scoped_buckets",
+      "subject": "bucket",
+      "violations": [
+        "bucket_retention_policy_not_locked"
+      ]
+    },
+    {
+      "id": "bucket_require_retention_policy_for_scoped_buckets",
+      "package": "compliance_framework.bucket_require_retention_policy_for_scoped_buckets",
+      "subject": "bucket",
+      "violations": [
+        "bucket_retention_period_too_short",
+        "bucket_retention_policy_required"
+      ]
+    },
+    {
+      "id": "bucket_require_soft_delete",
+      "package": "compliance_framework.bucket_require_soft_delete",
+      "subject": "bucket",
+      "violations": [
+        "bucket_soft_delete_disabled",
+        "bucket_soft_delete_retention_too_short"
+      ]
+    },
+    {
+      "id": "bucket_require_uniform_bucket_level_access",
+      "package": "compliance_framework.bucket_require_uniform_bucket_level_access",
+      "subject": "bucket",
+      "violations": [
+        "bucket_uniform_bucket_level_access_disabled"
+      ]
+    },
+    {
+      "id": "bucket_require_versioning_for_scoped_buckets",
+      "package": "compliance_framework.bucket_require_versioning_for_scoped_buckets",
+      "subject": "bucket",
+      "violations": [
+        "bucket_versioning_required"
+      ]
+    }
+  ]
+}
