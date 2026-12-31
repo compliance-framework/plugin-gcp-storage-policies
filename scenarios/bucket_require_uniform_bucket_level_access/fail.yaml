@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_uniform_bucket_level_access-fail
+  description: Objects can have ACLs of their own
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/app-data
+      merge: { iamConfiguration: { uniformBucketLevelAccess: { enabled: false, lockedTime: null }, bucketPolicyOnly: { enabled: false, lockedTime: null } } }
+check:
+  id: bucket_require_uniform_bucket_level_access
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

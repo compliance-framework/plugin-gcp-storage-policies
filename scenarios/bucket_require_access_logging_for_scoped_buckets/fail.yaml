@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_access_logging_for_scoped_buckets-fail
+  description: The use of a bucket for logs is not logged
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/audit-logs
+      merge: { logging: null }
+check:
+  id: bucket_require_access_logging_for_scoped_buckets
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: audit-logs
+    project_id: example-prod

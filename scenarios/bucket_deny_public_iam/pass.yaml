@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_deny_public_iam-pass
+  description: Only groups and members of the project have a role
+extends: baseline
+state: {}
+check:
+  id: bucket_deny_public_iam
+  outcome: pass
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

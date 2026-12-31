@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_public_access_prevention-pass
+  description: The bucket enforces it itself
+extends: baseline
+state: {}
+check:
+  id: bucket_require_public_access_prevention
+  outcome: pass
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_soft_delete-fail
+  description: Soft delete is off
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/app-data
+      merge: { softDeletePolicy: { retentionDurationSeconds: "0" } }
+check:
+  id: bucket_require_soft_delete
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

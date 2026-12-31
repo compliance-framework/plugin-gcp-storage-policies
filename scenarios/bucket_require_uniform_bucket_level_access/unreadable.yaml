@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_uniform_bucket_level_access-unreadable
+  description: Objects can have ACLs of their own, and the plugin may not list the buckets
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/app-data
+      merge: { iamConfiguration: { uniformBucketLevelAccess: { enabled: false, lockedTime: null }, bucketPolicyOnly: { enabled: false, lockedTime: null } } }
+faults:
+  - { kind: status, op: storage.buckets.list, status: 403, where: { project: example-prod } }
+check:
+  id: bucket_require_uniform_bucket_level_access
+  outcome: not-sent
+  agent: fails
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

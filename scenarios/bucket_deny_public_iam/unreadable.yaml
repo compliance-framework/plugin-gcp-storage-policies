@@ -1,0 +1,23 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_deny_public_iam-unreadable
+  description: Everybody may read the objects, and the plugin may not read who has a role
+extends: baseline
+state:
+  policy:
+    - key: projects/_/buckets/app-data
+      merge:
+        bindings:
+          - role: roles/storage.objectViewer
+            members: ["group:readers@example.com", allUsers]
+faults:
+  - { kind: status, op: storage.buckets.getIamPolicy, status: 403, where: { bucket: app-data } }
+check:
+  id: bucket_deny_public_iam
+  outcome: not-sent
+  agent: fails
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

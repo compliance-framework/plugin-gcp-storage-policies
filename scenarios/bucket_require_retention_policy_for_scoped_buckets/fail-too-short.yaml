@@ -1,0 +1,17 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_retention_policy_for_scoped_buckets-fail-too-short
+  description: A bucket for logs keeps its objects for a second less than 30 days
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/audit-logs
+      merge: { retentionPolicy: { retentionPeriod: "2591999" } }
+check:
+  id: bucket_require_retention_policy_for_scoped_buckets
+  outcome: fail
+  subject:
+    provider: gcp
+    bucket_name: audit-logs
+    project_id: example-prod

@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_cmek_for_scoped_buckets-pass
+  description: A bucket for logs has a key of the customer's
+extends: baseline
+state: {}
+check:
+  id: bucket_require_cmek_for_scoped_buckets
+  outcome: pass
+  subject:
+    provider: gcp
+    bucket_name: audit-logs
+    project_id: example-prod

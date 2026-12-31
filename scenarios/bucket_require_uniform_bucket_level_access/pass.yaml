@@ -1,0 +1,14 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_uniform_bucket_level_access-pass
+  description: Only IAM decides who may use the bucket
+extends: baseline
+state: {}
+check:
+  id: bucket_require_uniform_bucket_level_access
+  outcome: pass
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod

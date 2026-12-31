@@ -1,0 +1,20 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: bucket_require_public_access_prevention-unreadable
+  description: Only a policy of the organization could prevent public access, and the plugin may not list the buckets
+extends: baseline
+state:
+  bucket:
+    - key: example-prod/app-data
+      merge: { iamConfiguration: { publicAccessPrevention: inherited } }
+faults:
+  - { kind: status, op: storage.buckets.list, status: 403, where: { project: example-prod } }
+check:
+  id: bucket_require_public_access_prevention
+  outcome: not-sent
+  agent: fails
+  subject:
+    provider: gcp
+    bucket_name: app-data
+    project_id: example-prod
